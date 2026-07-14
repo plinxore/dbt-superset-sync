@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dbt-superset-sync"
+version = "0.1.0"
+description = "Sync dbt column descriptions ↔ Apache Superset 6.x datasets"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = ["requests>=2.31"]
+keywords = ["dbt", "superset", "analytics", "data", "sync", "metadata"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Database",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.urls]
+Homepage = "https://github.com/plinxore/dbt-superset-sync"
+Issues   = "https://github.com/plinxore/dbt-superset-sync/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+dbt-superset-sync = "dbt_superset_sync:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dbt_superset_sync"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
