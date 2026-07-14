@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dbt-superset-sync"
-version = "0.1.0"
+version = "0.1.1"
 description = "Sync dbt column descriptions ↔ Apache Superset 6.x datasets"
 readme = "README.md"
 license = { text = "MIT" }
